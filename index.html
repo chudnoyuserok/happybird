@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения!</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row main-row">
+            <!-- Левый блок с интерактивными элементами -->
+            <div class="col-md-8 left-side">
+                <div class="content-wrapper">
+                    <h1 class="main-title">С Днем Рождения!</h1>
+                    
+                    <!-- Блок А: Вопрос -->
+                    <div class="card question-card" id="block-a">
+                        <div class="card-header">
+                            <i class="fas fa-question-circle"></i> Вопрос для именинницы
+                        </div>
+                        <div class="card-body">
+                            <p class="question-text">Что всегда приходит, но никогда не уходит?</p>
+                            <div class="hint-text">
+                                <i class="fas fa-lightbulb"></i> Подсказка: Это связано с сегодняшним днем
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Блок Б: Поле для ответа -->
+                    <div class="card answer-card" id="block-b">
+                        <div class="card-header">
+                            <i class="fas fa-keyboard"></i> Твой ответ
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="answer-input" placeholder="Введи ответ здесь...">
+                                <div class="input-group-text">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </div>
+                            </div>
+                            <div class="answer-hint mt-2">
+                                <small>Попробуй ввести "<span class="hint-answer">день рождения</span>"</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Блок В: Кнопка ответа -->
+                    <div class="card button-card" id="block-c">
+                        <div class="card-body text-center">
+                            <button class="btn btn-primary btn-lg answer-button" id="submit-answer">
+                                <i class="fas fa-paper-plane"></i> Ответить и получить подарок!
+                            </button>
+                            <div class="mt-2">
+                                <small>Нажми и увидишь праздничный сюрприз!</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Блок Г: Ссылка на секретную страницу -->
+                    <div class="card secret-card" id="block-d">
+                        <div class="card-header">
+                            <i class="fas fa-lock"></i> Секретная страница
+                        </div>
+                        <div class="card-body text-center">
+                            <p>После ответа на вопрос ты получишь доступ к секретной странице с загадкой!</p>
+                            <a href="secret.html" class="btn btn-success secret-link disabled" id="secret-link">
+                                <i class="fas fa-unlock-alt"></i> Перейти к загадке
+                            </a>
+                            <div class="mt-3" id="gift-template">
+                                <!-- Шаблон подарка появится здесь после ответа -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Область для праздничных эффектов -->
+                    <div id="celebration-area"></div>
+                </div>
+            </div>
+            
+            <!-- Правый блок с интерактивной книжкой -->
+            <div class="col-md-4 right-side">
+                <div class="book-container">
+                    <div class="book">
+                        <!-- Лицевая страница (1) -->
+                        <div class="page page-1 active">
+                            <div class="page-content front-cover">
+                                <div class="cover-title">С Днем Рождения!</div>
+                                <div class="cover-subtitle">Для самой прекрасной девочки</div>
+                                <div class="cover-image">
+                                    <i class="fas fa-birthday-cake"></i>
+                                </div>
+                                <div class="cover-instruction">
+                                    Нажми на стрелку внизу, чтобы открыть книгу
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Вторая страница (2) -->
+                        <div class="page page-2">
+                            <div class="page-content">
+                                <h3>Поздравление</h3>
+                                <div class="page-image">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <p>Дорогая именинница!</p>
+                                <p>В этот чудесный день мы желаем тебе море улыбок, ярких моментов и исполнения всех желаний!</p>
+                                <p>Пусть каждый день приносит радость, а рядом будут верные друзья!</p>
+                                <div class="page-decoration">
+                                    <i class="fas fa-heart"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Третья страница (3) -->
+                        <div class="page page-3">
+                            <div class="page-content">
+                                <h3>Самое главное</h3>
+                                <p>Желаем, чтобы твоя жизнь была наполнена:</p>
+                                <ul>
+                                    <li>Счастьем и любовью</li>
+                                    <li>Здоровьем и энергией</li>
+                                    <li>Увлекательными приключениями</li>
+                                    <li>Верными друзьями</li>
+                                    <li>Исполнением самых заветных желаний</li>
+                                </ul>
+                                <div class="final-message">
+                                    <p>Оставайся всегда такой же солнечной, доброй и удивительной!</p>
+                                    <p>С любовью, твои друзья!</p>
+                                </div>
+                                <div class="page-signature">
+                                    <i class="fas fa-heart text-danger"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Кнопки перелистывания страниц -->
+                    <div class="book-controls">
+                        <button class="btn btn-sm btn-outline-primary" id="prev-page">
+                            <i class="fas fa-chevron-left"></i> Назад
+                        </button>
+                        <span class="page-counter">Страница <span id="current-page">1</span> из 3</span>
+                        <button class="btn btn-sm btn-outline-primary" id="next-page">
+                            Вперед <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно с поздравлением -->
+    <div class="modal fade" id="congratulationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Поздравляем!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-gift fa-3x text-warning mb-3"></i>
+                    <h4>Ты правильно ответила на вопрос!</h4>
+                    <p>Теперь у тебя есть доступ к секретной странице с загадкой!</p>
+                    <div class="mt-3" id="modal-gift">
+                        <!-- Подарок появится здесь -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Продолжить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

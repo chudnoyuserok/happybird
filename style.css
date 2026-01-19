@@ -1,0 +1,331 @@
+/* Основные стили */
+:root {
+    --primary-color: #ff66b2;
+    --secondary-color: #ffcc00;
+    --accent-color: #33ccff;
+    --light-pink: #ffe6f2;
+    --light-yellow: #fff9e6;
+}
+
+body {
+    font-family: 'Comic Neue', cursive;
+    background: linear-gradient(135deg, #ffe6f2 0%, #e6f7ff 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.main-row {
+    min-height: 100vh;
+}
+
+/* Левая сторона с вопросами */
+.left-side {
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-right: 3px dashed var(--primary-color);
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--primary-color);
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Карточки с вопросами и ответами */
+.card {
+    margin-bottom: 25px;
+    border-radius: 15px;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    border-radius: 13px 13px 0 0 !important;
+}
+
+.question-card .card-body {
+    background-color: var(--light-yellow);
+}
+
+.answer-card .card-body {
+    background-color: #f0f8ff;
+}
+
+.button-card .card-body {
+    background-color: #f9f2ff;
+}
+
+.secret-card .card-body {
+    background-color: #e6fff2;
+}
+
+/* Кнопка ответа */
+.answer-button {
+    background: linear-gradient(to right, var(--primary-color), #ff3399);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.answer-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 102, 178, 0.4);
+}
+
+/* Подсказка в поле ответа */
+.hint-answer {
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.hint-answer:hover {
+    color: #ff3399;
+}
+
+/* Правая сторона с книжкой */
+.right-side {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.book-container {
+    width: 100%;
+    max-width: 500px;
+    perspective: 1500px;
+}
+
+.book {
+    width: 100%;
+    height: 600px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    padding: 30px;
+    backface-visibility: hidden;
+    overflow: hidden;
+    display: none;
+}
+
+.page.active {
+    display: block;
+    z-index: 10;
+}
+
+/* Лицевая страница книжки */
+.front-cover {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.cover-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+}
+
+.cover-image {
+    font-size: 8rem;
+    margin: 30px 0;
+    animation: pulse 2s infinite;
+}
+
+.cover-instruction {
+    margin-top: 40px;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* Внутренние страницы книжки */
+.page-content {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.page-content h3 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+}
+
+.page-image {
+    text-align: center;
+    font-size: 4rem;
+    color: var(--secondary-color);
+    margin: 20px 0;
+}
+
+.page-decoration {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.page-decoration i {
+    margin: 0 10px;
+}
+
+.final-message {
+    margin-top: 30px;
+    padding: 15px;
+    background-color: var(--light-yellow);
+    border-radius: 10px;
+    border-left: 5px solid var(--primary-color);
+}
+
+.page-signature {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 2rem;
+}
+
+/* Управление книжкой */
+.book-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.page-counter {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Секретная ссылка */
+.secret-link.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Эффекты для подарка */
+.gift-box {
+    width: 150px;
+    height: 150px;
+    margin: 20px auto;
+    position: relative;
+    background: linear-gradient(135deg, var(--primary-color), #ff3399);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 3rem;
+    animation: bounce 1s infinite alternate;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.gift-lid {
+    position: absolute;
+    top: -20px;
+    width: 160px;
+    height: 30px;
+    background: linear-gradient(135deg, var(--secondary-color), #ffcc00);
+    border-radius: 10px 10px 0 0;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 30px;
+    height: 100%;
+    background-color: var(--accent-color);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Анимации */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); }
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(1000px) rotate(720deg); opacity: 0; }
+}
+
+/* Конфетти */
+.confetti {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-color);
+    top: -20px;
+    opacity: 0;
+    z-index: 1000;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .main-row {
+        flex-direction: column;
+    }
+    
+    .left-side {
+        border-right: none;
+        border-bottom: 3px dashed var(--primary-color);
+    }
+    
+    .book-container {
+        max-width: 100%;
+    }
+    
+    .book {
+        height: 500px;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+}
